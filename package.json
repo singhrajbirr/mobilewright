@@ -1,0 +1,12 @@
+{
+  "devDependencies": {
+    "@mobilewright/test": "^1.0.0",
+    "mobilewright": "^1.0.0"
+  },
+  "dependencies": {
+    "pnpm": "^12.28.0"
+  },
+  "scripts": {
+    "android:local": ""
+  }
+}
