@@ -1,33 +1,34 @@
 // This is base class for Android
-import type { Screen } from '@mobilewright/core';
+import type { Screen } from "@mobilewright/core";
 
 export class BaseScreen {
-  constructor(protected readonly screen: Screen) {
-  }
+  constructor(protected readonly screen: Screen) {}
 
   get homeTab() {
-    return this.screen.getByText('Home');
+    return this.screen.getByText("Home");
   }
   get webtTab() {
-    return this.screen.getByText('Webview');
+    return this.screen.getByText("Webview");
   }
   get loginTab() {
-    return this.screen.getByText('Login');
+    return this.screen.getByText("Login");
   }
   get formsTab() {
-    return this.screen.getByText('Forms');
+    return this.screen.getByText("Forms");
   }
   get swipeTab() {
-    return this.screen.getByText('Swipe');
+    return this.screen.getByText("Swipe");
   }
   get dragTab() {
-    return this.screen.getByText('Drag');
+    return this.screen.getByText("Drag");
   }
   get menuTab() {
-    return this.screen.getByText('Menu')
+    return this.screen.getByText("Menu");
   }
 
-  async openTab(name: 'Home' | 'Webview' | 'Login' | 'Forms' | 'Swipe' | 'Drag' | 'Menu') {
+  async openTab(
+    name: "Home" | "Webview" | "Login" | "Forms" | "Swipe" | "Drag" | "Menu",
+  ) {
     await this.screen.getByText(name, { exact: true }).tap();
   }
 }
