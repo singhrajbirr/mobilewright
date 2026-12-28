@@ -12,3 +12,10 @@ export enum ActiveBtnPopup {
 	CANCEL = "CANCEL",
 	OK = "OK",
 }
+
+export enum SwipeDirection {
+	UP = "up",
+	DOWN = "down",
+	LEFT = "left",
+	RIGHT = "right",
+}

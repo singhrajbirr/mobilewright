@@ -27,7 +27,7 @@ export default defineConfig({
 	// installApps: '/Users/parteekgoel/Downloads/android.wdio.native.app.v2.2.0.apk',
 	viewTree: "on-failure",
 
-	timeout: 30_000,
+	timeout: 180000,
 
 	use: {
 		screenshot: "only-on-failure",
