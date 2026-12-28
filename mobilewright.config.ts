@@ -7,7 +7,20 @@ export default defineConfig({
 	deviceType: "emulator",
 
 	// Reporting
-	reporter: "html",
+	reporter: [
+		["list"],
+		[
+			"allure-playwright",
+			{
+				resultsDir: "allure-results",
+				// environmentInfo: {
+				// 	Platform: "Android",
+				// 	Device: "Pixel 6",
+				// 	App: "WDIO Demo App",
+				// },
+			},
+		],
+	],
 
 	// Fresh app launch before every test
 	autoAppLaunch: true,

@@ -1,15 +1,17 @@
 import { BaseScreen } from "./base.screen";
 import type { Screen } from "@mobilewright/core";
-export class LoginScreen extends BaseScreen {
+export class FormScreen extends BaseScreen {
 	constructor(screen: Screen) {
 		super(screen);
 	}
+
+	readonly formScreen = this.screen.getByRole("list", { name: "Forms-screen" });
 
 	get inputField() {
 		return this.screen.getByTestId("RNE__Input__text-input");
 	}
 
-	get textResultField() {
+	get youTypedField() {
 		return this.screen.getByRole("text", { name: "input-text-result" });
 	}
 
@@ -23,6 +25,14 @@ export class LoginScreen extends BaseScreen {
 
 	get dropDown() {
 		return this.screen.getByTestId("android:id/text1");
+	}
+
+	get dropDownPopupHeading() {
+		return this.screen.getByText("Select an item...");
+	}
+
+	dropDownOptions(option: "webdriver.io is awesome" | "Appium is awesome" | "This app is awesome") {
+		return this.screen.getByText(option);
 	}
 
 	get activeBtn() {

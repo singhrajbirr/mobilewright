@@ -29,4 +29,8 @@ export class BaseScreen {
 	async openTab(name: "Home" | "Webview" | "Login" | "Forms" | "Swipe" | "Drag" | "Menu") {
 		await this.screen.getByText(name, { exact: true }).tap();
 	}
+
+	selectByText(text: string) {
+		return this.screen.getByText(text);
+	}
 }
