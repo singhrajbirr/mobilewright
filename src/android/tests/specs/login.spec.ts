@@ -1,4 +1,7 @@
 import { test, expect } from "../fixtures/screen.fixture";
+import dotenv from "dotenv";
+
+dotenv.config();
 
 test.describe("Login Page Testing", async () => {
 	test("Asserting Success Popup Appears for successfull login & clicking OK closes the popup", async ({ loginScreen, homeScreen }) => {
@@ -10,12 +13,15 @@ test.describe("Login Page Testing", async () => {
 		await expect(loginScreen.loginScreen).toBeVisible({ timeout: 20000 });
 		console.log("Login screen is visible");
 
-		await loginScreen.emailField.fill("averyvalid@email.com");
-		await loginScreen.passwordField.fill("12345678");
+		const validEmail: string = process.env.VALID_EMAIL!;
+		const validPassword: string = process.env.VALID_PASSWORD!;
+
+		await loginScreen.emailField.fill(validEmail);
+		await loginScreen.passwordField.fill(validPassword);
 
 		await loginScreen.loginBtn.tap();
 
-		await expect(loginScreen.successPopup).toBeVisible();
+		await expect(loginScreen.successPopup).toBeVisible({ timeout: 20000 });
 		await expect(loginScreen.successMsg).toBeVisible();
 		await loginScreen.okBtn.tap();
 
@@ -31,8 +37,11 @@ test.describe("Login Page Testing", async () => {
 		await expect(loginScreen.loginScreen).toBeVisible({ timeout: 20000 });
 		console.log("Login screen is visible");
 
-		await loginScreen.emailField.fill("averyvalid");
-		await loginScreen.passwordField.fill("12345678");
+		const invalidEmail: string = process.env.INVALID_EMAIL!;
+		const validPassword: string = process.env.VALID_PASSWORD!;
+
+		await loginScreen.emailField.fill(invalidEmail);
+		await loginScreen.passwordField.fill(validPassword);
 
 		await loginScreen.loginBtn.tap();
 
@@ -48,8 +57,11 @@ test.describe("Login Page Testing", async () => {
 		await expect(loginScreen.loginScreen).toBeVisible({ timeout: 20000 });
 		console.log("Login screen is visible");
 
-		await loginScreen.emailField.fill("averyvalid@email.com");
-		await loginScreen.passwordField.fill("1");
+		const validEmail: string = process.env.VALID_EMAIL!;
+		const invalidPassword: string = process.env.INVALID_PASSWORD!;
+
+		await loginScreen.emailField.fill(validEmail);
+		await loginScreen.passwordField.fill(invalidPassword);
 
 		await loginScreen.loginBtn.tap();
 
@@ -66,8 +78,11 @@ test.describe("Login Page Testing", async () => {
 		await expect(loginScreen.loginScreen).toBeVisible({ timeout: 20000 });
 		console.log("Login screen is visible");
 
-		await loginScreen.emailField.fill("averyvalid");
-		await loginScreen.passwordField.fill("1");
+		const invalidEmail: string = process.env.INVALID_EMAIL!;
+		const invalidPassword: string = process.env.INVALID_PASSWORD!;
+
+		await loginScreen.emailField.fill(invalidEmail);
+		await loginScreen.passwordField.fill(invalidPassword);
 
 		await loginScreen.loginBtn.tap();
 
